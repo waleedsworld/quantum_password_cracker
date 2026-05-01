@@ -1,0 +1,10 @@
+# Core quantum stack
+qiskit>=1.0
+qiskit-aer>=0.14
+
+# Plotting the measurement histograms
+matplotlib>=3.7
+pylatexenc>=2.10
+
+# Optional: only needed to run on real IBM Quantum hardware (demo/run_on_ibm.py)
+# qiskit-ibm-runtime>=0.20

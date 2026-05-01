@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+env/
+venv/
+.venv/
+.agent-tmp/
+
+# Generated demo output (kept out of git except the curated docs/media shots)
+demo/output/
+
+# OS cruft
+.DS_Store
+._*
+
+# IBM Quantum credentials — never commit these
+.qiskit/
+*.token
