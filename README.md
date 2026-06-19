@@ -70,6 +70,12 @@ python grover_cracker.py --bits 5
 # Crack a numeric PIN, encoded to bits for you
 python grover_cracker.py --pin 13 --bits 5
 
+# Crack several secrets at once — the multi-solution oracle marks them all
+python grover_cracker.py --secret 1011,0100
+
+# Watch the amplitude climb to a peak and over-rotate back down
+python grover_cracker.py --secret 1011 --scan
+
 # Save the measurement histogram as a PNG
 python grover_cracker.py --secret 1011 --plot docs/media/grover_4bit.png
 
@@ -79,13 +85,50 @@ python grover_cracker.py --bits 4 --seed 42
 
 | Flag           | What it does                                              |
 | -------------- | -------------------------------------------------------- |
-| `--secret S`   | Explicit secret bit-string, e.g. `1011`                  |
+| `--secret S`   | Secret bit-string(s); comma-separate for multi-solution  |
 | `--pin N`      | Secret as an integer PIN (pair with `--bits`)            |
 | `--bits N`     | Bit-width for `--pin` or a random secret (default `4`)   |
 | `--shots N`    | Number of measurement shots (default `2048`)             |
 | `--iterations` | Override the Grover iteration count (default: optimal)   |
-| `--plot PATH`  | Save the histogram to a PNG                               |
+| `--scan`       | Sweep iteration counts and chart the probability curve   |
+| `--plot PATH`  | Save a PNG (histogram, or the curve when paired with `--scan`) |
 | `--seed N`     | Seed the random secret for reproducibility               |
+
+### Cracking more than one secret
+
+Real search spaces often hide several valid answers. Comma-separate them and the
+oracle phase-marks every target, while the iteration count auto-tunes to the
+`round((π/4)·√(N/M))` sweet spot for `M` marked items:
+
+```bash
+python grover_cracker.py --secret 1011,0100
+```
+
+Both secrets come back among the top measured states, and the reported
+probability is the mass Grover piled onto the marked set.
+
+### Watching Grover over-rotate
+
+Grover amplitude is periodic: it rises to a peak near the optimal iteration
+count, then *falls again* if you keep going — so more iterations is not always
+better. `--scan` makes that visible:
+
+```bash
+python grover_cracker.py --secret 1011 --scan
+```
+
+```
+Grover iteration sweep (0..6, peak at 3):
+  iter  0 | ##-------------------------------------- |   6.2%
+  iter  1 | ###################--------------------- |  47.5%
+  iter  2 | ####################################---- |  91.1%
+  iter  3 | ######################################-- |  96.1%  <- peak
+  iter  4 | ######################------------------ |  56.2%
+  iter  5 | #####----------------------------------- |  11.9%
+  iter  6 | ---------------------------------------- |   1.1%
+```
+
+Add `--plot scan.png` to save the same curve as a chart.
 
 Keep secrets to **≤ 12 bits** — beyond that the simulator has to juggle a lot
 of amplitudes on your laptop.
@@ -184,8 +227,8 @@ Live demo — deploying soon.
 ## Contributing
 
 PRs welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Good first issues:
-multi-solution oracles, a classical-vs-quantum benchmark chart, or wiring the
-Grover circuit to real IBM hardware.
+a classical-vs-quantum benchmark chart, wiring the Grover circuit to real IBM
+hardware, or an oracle that reads its target from a hashed password.
 
 ## License
 
