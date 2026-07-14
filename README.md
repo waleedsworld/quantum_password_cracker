@@ -224,6 +224,22 @@ Live demo — deploying soon.
 
 ---
 
+## Testing
+
+An automated `pytest` suite lives under [`tests/`](./tests) and covers the pure
+helpers (iteration count, PIN encoding), the Grover circuit construction, the
+full crack-on-simulator path, and the argparse CLI.
+
+```bash
+pip install -r requirements.txt -r requirements-dev.txt
+pytest
+```
+
+The simulator-backed tests deliberately assert strict secret recovery only for
+search spaces of eight states or more (`n >= 3`), where Grover's amplitude
+amplification reliably dominates; the smaller widths are exercised through the
+probability and structure checks instead.
+
 ## Contributing
 
 PRs welcome — see [CONTRIBUTING.md](./CONTRIBUTING.md). Good first issues:
