@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/demo.gif" alt="Grover's search recovering a secret bit-string in the terminal" width="720">
+  <img src="assets/cli_demo.png" alt="Grover's search recovering a secret bit-string in the terminal" width="720">
   <br>
   <em>Grover's search converging on the secret — probability piling up on the right answer, run after run.</em>
 </p>
@@ -29,8 +29,6 @@ optional path to real IBM Quantum hardware.
 simulator. It will not touch your bank. What it *does* show, honestly, is the
 shape of the quadratic speedup Grover's algorithm gives you, which is the
 genuinely interesting (and genuinely important-for-cryptography) part.
-
-![Quantum password cracker running in the terminal](assets/cli_demo.png)
 
 ---
 
