@@ -1,8 +1,23 @@
 # Quantum Password Cracker
 
-> Grover's algorithm, off the whiteboard and into your terminal. Watch a
-> quantum search sniff out a secret in ~√N tries while a classical brute-forcer
-> is still rolling up its sleeves.
+> Grover's algorithm, off the whiteboard and into your terminal — watch a
+> quantum search sniff out a secret in ~√N tries while a classical
+> brute-forcer is still rolling up its sleeves.
+
+<p align="center">
+  <a href="#license"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-green.svg"></a>
+  <img alt="Python 3.9+" src="https://img.shields.io/badge/Python-3.9%2B-blue.svg?logo=python&logoColor=white">
+  <img alt="Qiskit 1.0+" src="https://img.shields.io/badge/Qiskit-1.0%2B-6929C4.svg?logo=qiskit&logoColor=white">
+  <img alt="Backend: qiskit-aer" src="https://img.shields.io/badge/backend-qiskit--aer-blueviolet.svg">
+  <img alt="Interface: CLI" src="https://img.shields.io/badge/interface-CLI-informational.svg">
+  <img alt="Status: educational" src="https://img.shields.io/badge/status-educational-orange.svg">
+</p>
+
+<p align="center">
+  <img src="assets/demo.gif" alt="Grover's search recovering a secret bit-string in the terminal" width="720">
+  <br>
+  <em>Grover's search converging on the secret — probability piling up on the right answer, run after run.</em>
+</p>
 
 This is a hands-on, runnable introduction to **quantum search**. It builds a
 real Grover circuit that recovers a hidden bit-string (think: a tiny password
@@ -14,6 +29,25 @@ optional path to real IBM Quantum hardware.
 simulator. It will not touch your bank. What it *does* show, honestly, is the
 shape of the quadratic speedup Grover's algorithm gives you, which is the
 genuinely interesting (and genuinely important-for-cryptography) part.
+
+---
+
+## Features
+
+- **Real Grover circuit, not pseudocode** — superposition, a phase oracle, and
+  the diffusion operator, all assembled with Qiskit and run on `qiskit-aer`.
+- **Crack a secret three ways** — an explicit bit-string (`--secret`), an
+  integer PIN (`--pin`), or a freshly randomized target (`--bits`).
+- **Optimal iteration count, automatically** — the CLI picks the
+  `round((π/4)·√N)` sweet spot, or you can override it with `--iterations`.
+- **See the speedup** — the run reports the quantum iteration count next to the
+  classical `N/2` guesses so the quadratic gap is right there on screen.
+- **Publication-ready histograms** — drop `--plot PATH` to save the measurement
+  distribution as a PNG.
+- **Reproducible demos** — `--seed` pins the random secret for repeatable runs.
+- **An entanglement warm-up** — a 2-qubit Bell state to build intuition before
+  the main event.
+- **A path to real hardware** — an optional script to run on IBM Quantum.
 
 ---
 
@@ -163,9 +197,9 @@ Prepares a 2-qubit Bell state and shows the tell-tale ~50/50 split between
 
 ---
 
-## How Grover's search works here
+## Architecture
 
-Three moving parts, all in `grover_cracker.py`:
+Three moving parts, all in `grover_cracker.py`, wrapped in an argparse CLI:
 
 1. **Superposition.** A layer of Hadamard gates puts the register into a
    uniform superposition over all `2^n` candidate passwords at once.
@@ -177,11 +211,22 @@ Three moving parts, all in `grover_cracker.py`:
    amplitude about their mean, nudging probability toward the marked state.
 
 Repeat steps 2–3 about `round((π/4)·√N)` times — the sweet spot where the
-correct answer's probability peaks — then measure.
+correct answer's probability peaks — then measure on the `qiskit-aer` simulator.
 
 ```
 |0…0> ──[H]──┬─(oracle)─(diffuser)─┬─ … ─── measure
              └──── repeat √N times ┘
+```
+
+Data flow, end to end:
+
+```
+CLI args ──► secret encoding ──► build Grover circuit ──► qiskit-aer run
+ (argparse)   (bits / pin)        (oracle + diffuser)      (shots)
+                                                              │
+              recovered guess ◄── argmax of counts ◄── measurement histogram
+                                                              │
+                                                     optional PNG (--plot)
 ```
 
 ---
@@ -199,7 +244,7 @@ mass (1978 of 2048 shots) lands on the right answer:
 
 ---
 
-## Folder structure
+## Project layout
 
 ```
 quantum_password_cracker/
@@ -208,6 +253,7 @@ quantum_password_cracker/
 ├── requirements.txt        # pinned dependencies
 ├── requirements-tui.txt    # core deps + textual (for the TUI)
 ├── INSTALL.md              # step-by-step setup
+├── assets/                 # README demo media (demo.gif)
 ├── demo/
 │   ├── demo_circuit.py     # Bell-state entanglement warm-up
 │   └── run_on_ibm.py       # optional: run on real IBM Quantum hardware
@@ -259,6 +305,8 @@ The simulator-backed tests deliberately assert strict secret recovery only for
 search spaces of eight states or more (`n >= 3`), where Grover's amplitude
 amplification reliably dominates; the smaller widths are exercised through the
 probability and structure checks instead.
+
+---
 
 ## Contributing
 
