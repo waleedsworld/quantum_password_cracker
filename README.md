@@ -30,6 +30,8 @@ simulator. It will not touch your bank. What it *does* show, honestly, is the
 shape of the quadratic speedup Grover's algorithm gives you, which is the
 genuinely interesting (and genuinely important-for-cryptography) part.
 
+![Quantum password cracker running in the terminal](assets/cli_demo.png)
+
 ---
 
 ## Features
