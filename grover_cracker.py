@@ -27,6 +27,9 @@ Usage examples
 
     # Watch the amplitude climb and fall as iterations increase:
     python grover_cracker.py --secret 1011 --scan --plot scan.png
+
+    # Launch the interactive terminal UI (needs `pip install textual`):
+    python grover_cracker.py --tui
 """
 
 from __future__ import annotations
@@ -251,11 +254,18 @@ def _parse_args(argv=None) -> argparse.Namespace:
                    help="save a PNG: the measurement histogram, or (with --scan) "
                         "the probability-vs-iterations curve")
     p.add_argument("--seed", type=int, default=None, help="seed for the random secret")
+    p.add_argument("--tui", action="store_true",
+                   help="launch the interactive terminal UI (needs `pip install textual`)")
     return p.parse_args(argv)
 
 
 def main(argv=None) -> None:
     args = _parse_args(argv)
+
+    if args.tui:
+        from grover_tui import run as run_tui
+        run_tui()
+        return
 
     if args.secret is not None:
         try:

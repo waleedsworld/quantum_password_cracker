@@ -1,0 +1,4 @@
+# Optional extras for the interactive terminal UI (grover_tui.py / --tui).
+# The core CLI (grover_cracker.py) does not need these.
+-r requirements.txt
+textual>=0.60

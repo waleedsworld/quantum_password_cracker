@@ -133,6 +133,24 @@ Add `--plot scan.png` to save the same curve as a chart.
 Keep secrets to **≤ 12 bits** — beyond that the simulator has to juggle a lot
 of amplitudes on your laptop.
 
+### Interactive terminal UI
+
+Prefer knobs and dials to flags? There's a full-screen TUI built on
+[Textual](https://textual.textualize.io/):
+
+```bash
+pip install -r requirements-tui.txt   # core deps + textual
+python grover_tui.py                  # or: python grover_cracker.py --tui
+```
+
+Pick a mode (explicit bit-string, numeric PIN, or a rolled random secret), set
+the shots and iteration count, and press **Crack it** (or the `r` key). The
+Grover circuit runs on a background thread so the interface stays responsive,
+then paints a live text histogram — the winning state starred — alongside the
+recovered guess, confidence, and how many fewer steps Grover took versus a
+classical brute-forcer. Textual is an optional extra; the core CLI never
+imports it.
+
 ### The entanglement warm-up
 
 ```bash
@@ -186,7 +204,9 @@ mass (1978 of 2048 shots) lands on the right answer:
 ```
 quantum_password_cracker/
 ├── grover_cracker.py       # ⭐ the Grover search CLI (main attraction)
+├── grover_tui.py           # interactive Textual terminal UI (--tui)
 ├── requirements.txt        # pinned dependencies
+├── requirements-tui.txt    # core deps + textual (for the TUI)
 ├── INSTALL.md              # step-by-step setup
 ├── demo/
 │   ├── demo_circuit.py     # Bell-state entanglement warm-up
